@@ -1,0 +1,54 @@
+# unitree-university-lab-grant-boq-estimator
+
+**Zero-dependency Python 3.9+ grant BOQ budget verifier for Unitree `G1 EDU + Dex3-1`, `Go2 EDU`, `H1-2`, spare batteries & `UN38.3` air-freight allowances, teleop `DAQ` rigs, and 48-point inspected pre-owned alternatives.**
+
+[中文说明 (README_zh.md)](README_zh.md) · [Bilingual BOQ Rules](https://guma-robots.github.io/unitree-university-lab-grant-boq-estimator/) · [GitHub Pages Guide](docs/LAB_BOQ_GATES_ZH_EN.md) · [GUMA Robots](https://www.lllrobots.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator) · [JiFuBao Pre-Owned Lab Units](https://robotandpet.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator)
+
+---
+
+## No Hardcoded Catalog Prices
+
+This tool never invents or embeds static catalog prices. Every BOQ line uses either:
+- `pricing_mode: "custom_quote_only"` (`unit_price_usd: null`), keeping unquoted items strictly outside numeric totals until a formal proforma arrives, or
+- `pricing_mode: "user_quote"`, summing the exact vendor quote or synthetic draft budget entered by your lab and comparing it against an optional `JiFuBao` 48-point inspected pre-owned line.
+
+---
+
+## Checked Grant Proposal Gates
+
+| Gate | Rule Summary | Status |
+|---|---|---|
+| Research Edition Boundary | Flags `air` / `standard` / `pro` SKUs when `require_lowlevel_sdk2=True`; blocks `h1_2` / `h2` if scoped for commercial stage dance | `REJECT` |
+| `custom_quote_only` Guard | Keeps unquoted lines (`null`) transparent as `custom_quote_only_items` without guessing catalog MSRPs | `WARN` |
+| `UN38.3` >300 Wh Freight | Requires positive DG crating & Class 9 air-freight allocation when any pack exceeds `300 Wh` | `REJECT` / `WARN` |
+| Spares & Lead-Time Buffer | Warns when spare batteries `< robot_unit_count`; rejects when `semester_lead_weeks < min_required_lead_weeks` | `WARN` / `REJECT` |
+| Grant Cap & 48-Pt Savings | Verifies `equipment + duty/VAT + UN38.3 freight + reserve <= grant_cap_usd` and computes `preowned_savings_usd` | `PASS` / `WARN` / `REJECT` |
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/guma-robots/unitree-university-lab-grant-boq-estimator.git
+cd unitree-university-lab-grant-boq-estimator
+
+# Run bundled grant demo (synthetic draft quotes + custom_quote_only DAQ kit)
+PYTHONPATH=src python3 -m unitree_lab_boq.cli demo
+
+# Audit passing Go2 EDU grant & rejecting Air/over-cap BOQ
+PYTHONPATH=src python3 -m unitree_lab_boq.cli audit examples/university_g1_go2_grant_pass.json --json
+PYTHONPATH=src python3 -m unitree_lab_boq.cli audit examples/unpriced_air_overcap_reject.json
+
+# Run 12 unit tests
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+---
+
+## Formal RFQ & 48-Point Pre-Owned Quotes
+
+- **New EDU Lab BOQ, `Dex3-1` & `DAQ Center` Integration (GUMA Robots)**: [Robots Studio Demo](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator) · [DAQ Center Demo](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator) · [GoOM Robot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator)
+- **48-Point Inspected Pre-Owned Research Units (JiFuBao)**: [robotandpet.com](https://robotandpet.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-university-lab-grant-boq-estimator)
+- **Contact**: `hi@lllrobots.com` · `hello@info.robotandpet.com` · WhatsApp `+86 199 0379 9558`
+
+License: `MIT`

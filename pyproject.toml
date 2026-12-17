@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-university-lab-grant-boq-estimator"
+version = "1.0.0"
+description = "Zero-dependency Python BOQ budget verifier for Unitree G1 EDU + Dex3-1, Go2 EDU, H1-2, UN38.3 logistics, DAQ teleop, and 48-pt pre-owned university lab grants"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "GUMA Robots Engineering", email = "opensource@lllrobots.com" }]
+keywords = ["unitree", "unitree-g1", "unitree-go2", "unitree-h1-2", "dex3-1", "boq", "grant-budget", "robotics-lab", "un383", "python"]
+
+[project.scripts]
+unitree-lab-boq = "unitree_lab_boq.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

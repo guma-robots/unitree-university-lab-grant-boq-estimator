@@ -1,0 +1,39 @@
+{
+  "proposal_id": "univ_clean_go2_edu_grant_2026",
+  "institution": "Robotics Perception & Navigation Lab",
+  "currency": "USD",
+  "grant_cap_usd": 45000.0,
+  "import_duty_and_vat_pct": 10.0,
+  "freight_and_un383_crating_usd": 1400.0,
+  "commissioning_reserve_pct": 5.0,
+  "semester_lead_weeks": 8,
+  "min_required_lead_weeks": 4,
+  "require_lowlevel_sdk2": true,
+  "intended_use": "locomotion_and_slam_research",
+  "items": [
+    {
+      "sku": "go2_edu_plus_mid360",
+      "category": "quadruped",
+      "edition": "edu",
+      "qty": 2,
+      "pricing_mode": "user_quote",
+      "unit_price_usd": 10000.0,
+      "quote_source": "synthetic_grant_draft_replace_with_rfq",
+      "preowned_eligible": true,
+      "preowned_unit_price_usd": 8000.0,
+      "battery_wh": 295.0,
+      "spare_batteries_included": 2
+    },
+    {
+      "sku": "go2_edu_spare_battery_pack",
+      "category": "battery_pack",
+      "edition": "edu",
+      "qty": 2,
+      "pricing_mode": "user_quote",
+      "unit_price_usd": 1000.0,
+      "quote_source": "synthetic_grant_draft_replace_with_rfq",
+      "preowned_eligible": false,
+      "battery_wh": 295.0
+    }
+  ]
+}

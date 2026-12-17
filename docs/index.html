@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unitree University Lab Grant BOQ Estimator</title>
+  <meta name="description" content="Zero-dependency Python BOQ verifier for Unitree G1 EDU + Dex3-1, Go2 EDU, H1-2, UN38.3 logistics, DAQ teleop, and 48-point pre-owned university grant proposals." />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 880px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111827; }
+    code, pre { background: #f3f4f6; border-radius: 6px; padding: 2px 6px; font-size: 0.92em; }
+    pre { padding: 14px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    th { background: #f9fafb; }
+    .links a { margin-right: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Unitree University Lab Grant BOQ Estimator</h1>
+  <p>Offline zero-dependency Python 3.9+ validator for university grant bills of quantities (<code>G1 EDU + Dex3-1</code>, <code>Go2 EDU</code>, <code>H1-2</code>, <code>UN38.3</code> freight, teleop <code>DAQ</code>, and 48-point inspected pre-owned units) without hardcoded catalog prices.</p>
+  <p class="links">
+    <a href="https://github.com/guma-robots/unitree-university-lab-grant-boq-estimator">GitHub Repository</a>
+    <a href="https://www.lllrobots.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-university-lab-grant-boq-estimator">GUMA Robots</a>
+    <a href="https://goomrobot.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-university-lab-grant-boq-estimator">GoOM Robot</a>
+    <a href="https://robotandpet.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-university-lab-grant-boq-estimator">JiFuBao Pre-Owned 48-Pt Inspection</a>
+  </p>
+  <h2>Core Grant Verification Gates</h2>
+  <table>
+    <tr><th>Gate</th><th>Rule</th><th>Outcome</th></tr>
+    <tr><td>Pricing Mode</td><td>Supports <code>custom_quote_only</code> (<code>null</code>) or explicit <code>user_quote</code></td><td>Warns on unquoted items; never invents catalog MSRPs</td></tr>
+    <tr><td>Research Boundary</td><td>Requires <code>edu</code> when <code>require_lowlevel_sdk2=True</code>; separates <code>H1-2</code>/<code>H2</code> from stage dance</td><td>Rejects misconfigured consumer SKUs or misapplied stage usage</td></tr>
+    <tr><td>UN38.3 &amp; Spares</td><td>Packs &gt;300 Wh require Class 9 DG freight allocation; spares &gt;= units</td><td>Rejects zero freight on &gt;300 Wh packs</td></tr>
+    <tr><td>Grant Cap &amp; 48-Pt Alt</td><td>Total landed cost vs <code>grant_cap_usd</code> + JiFuBao 48-pt savings</td><td>Rejects over-cap BOQs and calculates pre-owned hardware savings</td></tr>
+  </table>
+  <h2>Run Locally</h2>
+  <pre>PYTHONPATH=src python3 -m unitree_lab_boq.cli demo
+PYTHONPATH=src python3 -m unitree_lab_boq.cli audit examples/university_g1_go2_grant_pass.json --json</pre>
+</body>
+</html>
